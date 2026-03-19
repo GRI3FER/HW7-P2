@@ -5,59 +5,56 @@ player, boxes, and goals. No game logic; only rendering based on state.
 
 import pygame
 
-
-# Default window size (cells × cell_size; can be derived from level later)
 SCREEN_WIDTH = 640
 SCREEN_HEIGHT = 480
+CELL_SIZE = 32  # CHANGED: define cell size
 
 
 def init_display() -> tuple:
-    """
-    Initialize pygame display and clock. Returns (screen, clock).
-    Call once at game start.
-    """
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     return screen, clock
 
 
-def draw_game(screen: pygame.Surface, state: dict) -> None:
-    """
-    Draw the full game: grid background, goals, boxes, then player.
-    Uses state keys: grid, player_pos, box_positions, goal_positions.
-    """
-    # Stub: clear screen so window is visible; full drawing to be implemented
-    screen.fill((30, 30, 30))
+# CHANGED: draw walls and floor
+def draw_grid(screen: pygame.Surface, grid: list) -> None:
+    for r, row in enumerate(grid):
+        for c, cell in enumerate(row):
+            x, y = cell_to_pixel(r, c)
+            if cell == "#":
+                pygame.draw.rect(screen, (100, 100, 100), (x, y, CELL_SIZE, CELL_SIZE))  # gray wall
+            else:
+                pygame.draw.rect(screen, (50, 50, 50), (x, y, CELL_SIZE, CELL_SIZE))  # dark floor
 
 
-def draw_grid(screen: pygame.Surface, state: dict) -> None:
-    """Draw the board grid (walls and floor) from state['grid']."""
-    pass  # Stub: to be implemented
-
-
-def draw_goals(screen: pygame.Surface, goal_positions: list) -> None:
-    """Draw goal cells at the given (row, col) positions."""
-    pass  # Stub: to be implemented
-
-
-def draw_boxes(screen: pygame.Surface, box_positions: list) -> None:
-    """Draw boxes at the given (row, col) positions."""
-    pass  # Stub: to be implemented
+def cell_to_pixel(row: int, col: int, cell_size: int = CELL_SIZE) -> tuple:
+    return col * cell_size, row * cell_size  # CHANGED
 
 
 def draw_player(screen: pygame.Surface, player_pos: tuple) -> None:
-    """Draw the player at the given (row, col) position."""
-    pass  # Stub: to be implemented
+    x, y = cell_to_pixel(*player_pos)
+    pygame.draw.rect(screen, (255, 0, 0), (x, y, CELL_SIZE, CELL_SIZE))  # red player
 
 
-def cell_to_pixel(row: int, col: int, cell_size: int = 32) -> tuple:
-    """
-    Convert grid (row, col) to pixel (x, y) for drawing.
-    Returns (pixel_x, pixel_y).
-    """
-    pass  # Stub: to be implemented
+def draw_boxes(screen: pygame.Surface, box_positions: list) -> None:
+    for r, c in box_positions:
+        x, y = cell_to_pixel(r, c)
+        pygame.draw.rect(screen, (139, 69, 19), (x, y, CELL_SIZE, CELL_SIZE))  # brown box
+
+
+def draw_goals(screen: pygame.Surface, goal_positions: list) -> None:
+    for r, c in goal_positions:
+        x, y = cell_to_pixel(r, c)
+        pygame.draw.rect(screen, (0, 255, 0), (x, y, CELL_SIZE, CELL_SIZE))  # green goal
+
+
+def draw_game(screen: pygame.Surface, state: dict) -> None:
+    # CHANGED: draw walls/floor first
+    draw_grid(screen, state["grid"])
+    draw_goals(screen, state["goal_positions"])
+    draw_boxes(screen, state["box_positions"])
+    draw_player(screen, state["player_pos"])
 
 
 def handle_window_close() -> None:
-    """Clean up display resources when closing the window."""
-    pass  # Stub: no-op unless cleanup needed later
+    pass
