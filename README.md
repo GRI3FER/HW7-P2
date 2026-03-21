@@ -30,3 +30,12 @@ A classic Sokoban puzzle game built with Python and pygame. The player pushes bo
 - Implement all drawing functions in `renderer.py` (grid, goals, boxes, player)
 - Wire keyboard input in `main.py` to `apply_move` and update state
 - Optional: level selection, restart, undo
+
+
+EVERYTHING ABOVE WAS FROM THE LAST PERSON:
+
+THIS IS FROM ANSH
+
+The initial rendering wasn't working so I had to edit that to make it so I could see anything in Pygames. 
+Additionally I wasn't able to push the boxes so that didn't work and I had to fix that. I then added a
+couple more levels so that there was more to the game and it was actually playable.
